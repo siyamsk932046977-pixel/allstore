@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Everything Admin</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141414;color:#eee;font-family:sans-serif;text-align:center;padding:20px}button{padding:12px 22px;border:0;border-radius:12px;font-size:16px}</style>
+</head>
+<body>
+<div id="msg">Admin লোড হচ্ছে…</div>
+<script>
+/* Admin সাইট সবসময় সর্বশেষ index.html থেকে চলে, তাই এই ফাইল আর বদলাতে হয় না। */
+(async function(){
+  try{
+    var res=await fetch('index.html?sbadmin='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    var html=await res.text();
+    var flag='<script>window.__SB_ADMIN=true;<\/script><meta name="robots" content="noindex, nofollow">';
+    var lock='<style>html:not(.sb-admin-in) body *{visibility:hidden!important}html:not(.sb-admin-in) #adminLoginBack{display:grid!important;position:fixed!important;inset:0!important;z-index:2147483647!important;background:#141414!important;opacity:1!important;pointer-events:auto!important}html:not(.sb-admin-in) #adminLoginBack,html:not(.sb-admin-in) #adminLoginBack *{visibility:visible!important}html:not(.sb-admin-in) #adminLoginBack .admin-login-card{opacity:1!important;transform:none!important}html:not(.sb-admin-in) #cancelAdminLogin{display:none!important}</style>';
+    var opener='<script>addEventListener("load",function(){var A="42c23a8a-9474-4f15-95d4-ec1dc1bc1965",c=document.getElementById("adminLoginBack");if(!c)return;document.body.appendChild(c);function sync(){var u=window.__gUser&&window.__gUser(),ok=!!(u&&u.id===A);document.documentElement.classList.toggle("sb-admin-in",ok);if(!ok)c.classList.add("open");else c.classList.remove("open")}addEventListener("g:auth",function(){setTimeout(sync,0)});setInterval(sync,500);sync()});<\/script>';
+    html=html.replace('<head>',function(){return '<head>'+flag+lock});
+    html=html.replace('<link rel="manifest" href="manifest.json">','');
+    var end=html.lastIndexOf('</body>');
+    html=html.slice(0,end)+opener+html.slice(end);
+    document.open();document.write(html);document.close();
+  }catch(e){
+    document.getElementById('msg').innerHTML='<p>Admin লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।</p><button onclick="location.reload()">আবার চেষ্টা</button>';
+  }
+})();
+</script>
+</body>
+</html>
