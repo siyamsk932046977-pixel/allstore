@@ -1,6 +1,6 @@
 {
-  "name": "Everything",
-  "short_name": "Everything",
+  "name": "সাজেশন গাইড",
+  "short_name": "সাজেশন গাইড",
   "description": "সাজেশন ও পড়াশোনার ফাইল এক জায়গায় দেখুন ও ডাউনলোড করুন।",
   "id": "./",
   "start_url": "./",
