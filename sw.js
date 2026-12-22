@@ -1,9 +1,9 @@
-// Everything service worker v14 (instant start) — works offline.
+// Sajesson Guide service worker v12 (instant start) — works offline.
 // v2 behaviour kept (network-first pages, cached shell, push notifications) and added:
 //  - the Supabase script + Bengali font are cached, so the app starts offline
 //  - file images/thumbnails are cached when seen once, so they show offline
 //  - Supabase login / database / downloads are never touched
-const VER = 'sajesson-v14';
+const VER = 'sajesson-v13';
 const IMG = 'sajesson-img-v1';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];
 // outside files the page needs to start (same URLs as in index.html)
@@ -95,9 +95,6 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Admin page and its copy of index.html always come fresh from the network.
-  if (url.pathname.endsWith('/admin.html') || url.searchParams.has('sbadmin')) return;
-
   // Pages: the saved page opens INSTANTLY (fast start), and a fresh copy is fetched in the background
   // for the next open. Login redirects (?code= / access_token) and first-ever visits use the network.
   if (req.mode === 'navigate') {
@@ -168,7 +165,7 @@ self.addEventListener('message', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) {}
-  e.waitUntil(self.registration.showNotification(String(d.title || 'Everything').slice(0, 80), {
+  e.waitUntil(self.registration.showNotification(String(d.title || 'সাজেশন গাইড').slice(0, 80), {
     body: String(d.body || 'নতুন ফাইল যোগ হয়েছে').slice(0, 160),
     icon: 'icon-192.png',
     badge: 'icon-192.png',
@@ -190,3 +187,4 @@ self.addEventListener('notificationclick', e => {
     })
   );
 });
+                     
